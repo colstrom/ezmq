@@ -14,7 +14,8 @@ module EZMQ
     #
     # @return [Puller] a new instance of Puller.
     #
-    def initialize(mode = :bind, **options)
+    def initialize(mode = :bind, options = {})
+      mode, options = :bind, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::PULL, options
     end
   end

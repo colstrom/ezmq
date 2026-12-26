@@ -12,7 +12,8 @@ module EZMQ
     #
     # @return [Publisher] a new instance of Publisher.
     #
-    def initialize(mode = :bind, **options)
+    def initialize(mode = :bind, options = {})
+      mode, options = :bind, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::PUB, options
     end
 
@@ -25,7 +26,8 @@ module EZMQ
     #
     # @return [Fixnum] the size of the message.
     #
-    def send(message, topic: '', **options)
+    def send(message, options = {})
+      topic = options.fetch(:topic, '')
       message = "#{ topic } #{ (options[:encode] || @encode).call message }"
       @socket.send_string message
     end

@@ -12,7 +12,8 @@ module EZMQ
     #
     # @return [Server] a new instance of Server
     #
-    def initialize(mode = :bind, **options)
+    def initialize(mode = :bind, options = {})
+      mode, options = :bind, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::REP, options
     end
 

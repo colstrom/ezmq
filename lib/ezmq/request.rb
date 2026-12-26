@@ -12,7 +12,8 @@ module EZMQ
     #
     # @return [Client] a new instance of Client.
     #
-    def initialize(mode = :connect, **options)
+    def initialize(mode = :connect, options = {})
+      mode, options = :connect, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::REQ, options
     end
 
@@ -25,7 +26,7 @@ module EZMQ
     #
     # @return [void] the decoded response message.
     #
-    def request(message, **options)
+    def request(message, options = {})
       send message, options
       if block_given?
         yield receive options

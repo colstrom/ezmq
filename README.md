@@ -14,6 +14,25 @@ EZMQ is a wrapper around the wonderful `ffi-rzmq` gem, which (as the name sugges
 
 Any of the magical hand-wavey bits (contexts, sockets, etc) are still exposed for tinkering, EZMQ just starts you off with some sane defaults.
 
+JRuby
+-----
+
+JRuby can use the same `ffi-rzmq` backend as CRuby. Install a native
+`libzmq` matching your JVM architecture. If it is outside the library
+search path, set `ZMQ_LIB_PATH` to the directory containing `libzmq.dll`
+or `libzmq.so`. No change to `require 'ezmq'` or the socket API is needed.
+
+To check a source checkout with a recent JRuby and libzmq 4.x:
+
+```sh
+jruby -S gem install ffi-rzmq -v 2.0.7
+jruby -S gem install minitest -v 5.25.5
+jruby tests/round_trip.rb
+```
+
+Use the same context for both ends of an `inproc` connection. Close
+each socket before terminating its context.
+
 Examples
 ========
 
