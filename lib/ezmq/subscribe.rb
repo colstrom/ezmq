@@ -15,7 +15,8 @@ module EZMQ
     #
     # @return [Publisher] a new instance of Publisher.
     #
-    def initialize(mode = :connect, **options)
+    def initialize(mode = :connect, options = {})
+      mode, options = :connect, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::SUB, options
       subscribe options[:topic] if options[:topic]
     end
@@ -33,8 +34,8 @@ module EZMQ
     #
     # @return [Object] the message received (decoded).
     #
-    def receive(**options)
-      message = ''
+    def receive(options = {})
+      message = String.new
       @socket.recv_string message
 
       message = message.match(/^(?<topic>[^\ ]*)\ (?<body>.*)/m)

@@ -14,7 +14,8 @@ module EZMQ
     #
     # @return [Pusher] a new instance of Pusher.
     #
-    def initialize(mode = :connect, **options)
+    def initialize(mode = :connect, options = {})
+      mode, options = :connect, mode if mode.is_a?(Hash) && options.empty?
       super mode, ZMQ::PUSH, options
     end
   end

@@ -15,7 +15,7 @@ module EZMQ
     #
     # @return [Pair] a new instance of Pair.
     #
-    def initialize(mode, **options)
+    def initialize(mode, options = {})
       fail ArgumentError unless %i(bind connect).include? mode
       super mode, ZMQ::PAIR, options
     end
@@ -28,7 +28,8 @@ module EZMQ
   #
   # @return [Array<EZMQ::Pair>]
   #
-  def self.create_linked_pair(**options)
+  def self.create_linked_pair(options = {})
+    options = options.dup
     options[:context] ||= EZMQ::Context.new
     options[:transport] ||= :inproc
     options[:address] ||= options[:context].context.address

@@ -23,14 +23,14 @@ module EZMQ
     #
     # @return [Socket] a new instance of Socket.
     #
-    def initialize(mode, type, **options)
+    def initialize(mode, type, options = {})
       fail ArgumentError unless %i(bind connect).include? mode
       @context = options[:context] || EZMQ::Context.new
       @socket = @context.socket type
       @encode = options[:encode] || -> m { m }
       @decode = options[:decode] || -> m { m }
       endpoint = options.select { |k, _| %i(transport address port).include? k }
-      method(mode).call endpoint
+      method(mode).call(**endpoint)
     end
 
     # Sends a message to the socket.
@@ -43,7 +43,7 @@ module EZMQ
     #
     # @return [Fixnum] the size of the message.
     #
-    def send(message, **options)
+    def send(message, options = {})
       encoded = (options[:encode] || @encode).call message
       @socket.send_string encoded
     end
@@ -60,8 +60,8 @@ module EZMQ
     #
     # @return [Object] the message received (decoded).
     #
-    def receive(**options)
-      message = ''
+    def receive(options = {})
+      message = String.new
       @socket.recv_string message
       decoded = (options[:decode] || @decode).call message
       if block_given?
